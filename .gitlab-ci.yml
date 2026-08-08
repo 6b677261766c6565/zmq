@@ -1,0 +1,10 @@
+build-and-push:
+  stage: build
+  variables:
+    DOCKER_BUILDKIT: 1
+    LOCAL_REGISTRY: localhost:5000/my-cpp-app
+    # You could also populate this dynamically using $CI_COMMIT_TAG
+    APP_VERSION: "1.1.0" 
+  script:
+    - podman build --build-arg BUILD_VERSION=$APP_VERSION -t $LOCAL_REGISTRY:latest .
+    - podman push --tls-verify=false $LOCAL_REGISTRY:latest

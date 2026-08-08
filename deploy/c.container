@@ -1,0 +1,13 @@
+[Unit]
+Description=Service C (Processor)
+Requires=b.service
+After=b.service
+
+[Container]
+Image=localhost:5000/my-cpp-app:latest
+Environment=SERVICE_NAME=c
+Network=app.network
+AutoUpdate=registry
+
+[Service]
+Restart=always

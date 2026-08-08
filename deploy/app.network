@@ -1,0 +1,4 @@
+[Unit]
+Description=ZMQ Network
+[Network]
+NetworkName=zmq-net
