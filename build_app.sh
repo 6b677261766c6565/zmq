@@ -4,7 +4,7 @@ set -euo pipefail
 REGISTRY_NAME="${REGISTRY_NAME:-registry}"
 REGISTRY_PORT="${REGISTRY_PORT:-5000}"
 IMAGE_NAME="localhost:${REGISTRY_PORT}/my-cpp-app:latest"
-APP_VERSION="${1:-1.3.0}"
+APP_VERSION="${1:-1.4.0}"
 
 PODMAN="podman --cgroup-manager=cgroupfs"
 
@@ -44,6 +44,7 @@ fi
 
 echo "==> Building application image '${IMAGE_NAME}' (Version: ${APP_VERSION})..."
 $PODMAN build \
+    --no-cache \
     --build-arg BUILD_VERSION="${APP_VERSION}" \
     -t "${IMAGE_NAME}" \
     .
