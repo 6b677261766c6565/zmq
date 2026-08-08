@@ -15,6 +15,19 @@ if [ ! -d "${DEPLOY_DIR}" ]; then
     exit 1
 fi
 
+# Ensure Podman auto-update knows localhost:5000 is an insecure HTTP registry
+REGISTRIES_CONF="${HOME}/.config/containers/registries.conf"
+if [ ! -f "${REGISTRIES_CONF}" ] || ! grep -q "localhost:5000" "${REGISTRIES_CONF}"; then
+    mkdir -p "${HOME}/.config/containers"
+    cat <<'EOF' >> "${REGISTRIES_CONF}"
+
+[[registry]]
+location = "localhost:5000"
+insecure = true
+EOF
+    echo "--> Added localhost:5000 as insecure registry in ${REGISTRIES_CONF}"
+fi
+
 # Copy Quadlet network and container files
 cp -f "${DEPLOY_DIR}"/*.network "${TARGET_DIR}/"
 cp -f "${DEPLOY_DIR}"/*.container "${TARGET_DIR}/"

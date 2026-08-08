@@ -4,7 +4,7 @@ set -euo pipefail
 REGISTRY_NAME="${REGISTRY_NAME:-registry}"
 REGISTRY_PORT="${REGISTRY_PORT:-5000}"
 IMAGE_NAME="localhost:${REGISTRY_PORT}/my-cpp-app:latest"
-APP_VERSION="${1:-1.1.1}"
+APP_VERSION="${1:-1.2.0}"
 
 PODMAN="podman --cgroup-manager=cgroupfs"
 
@@ -52,3 +52,4 @@ echo "==> Pushing image to local registry..."
 $PODMAN push --tls-verify=false "${IMAGE_NAME}"
 
 echo "==> Done! Successfully built and pushed ${IMAGE_NAME}"
+echo "==> Local registry '${REGISTRY_NAME}' remains up (running in detached mode at http://localhost:${REGISTRY_PORT})."
