@@ -4,7 +4,7 @@ set -euo pipefail
 REGISTRY_NAME="${REGISTRY_NAME:-registry}"
 REGISTRY_PORT="${REGISTRY_PORT:-5000}"
 IMAGE_NAME="localhost:${REGISTRY_PORT}/my-cpp-app:latest"
-APP_VERSION="${1:-1.4.0}"
+APP_VERSION="${1:-1.6.0}"
 
 PODMAN="podman --cgroup-manager=cgroupfs"
 

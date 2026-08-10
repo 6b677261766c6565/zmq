@@ -6,6 +6,7 @@ After=a.service
 [Container]
 Image=localhost:5000/my-cpp-app:latest
 Environment=SERVICE_NAME=b
+ContainerName=b
 Network=app.network
 AutoUpdate=registry
 

@@ -4,6 +4,7 @@ Description=Service A (Data Generator)
 [Container]
 Image=localhost:5000/my-cpp-app:latest
 Environment=SERVICE_NAME=a
+ContainerName=a
 Network=app.network
 AutoUpdate=registry
 

@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
-FROM debian:bookworm-slim AS builder
-RUN apt-get update && apt-get install -y build-essential cmake libzmq3-dev
+FROM docker.io/library/gcc:trixie AS builder
+RUN apt-get update && apt-get install -y cmake libzmq3-dev
 WORKDIR /src
 COPY . .
 RUN mkdir build && cd build && cmake .. && make
 
-FROM debian:bookworm-slim
+FROM docker.io/library/debian:trixie-slim
 RUN apt-get update && apt-get install -y libzmq5 && rm -rf /var/lib/apt/lists/*
 
 # 1. Accept the version during the build process
